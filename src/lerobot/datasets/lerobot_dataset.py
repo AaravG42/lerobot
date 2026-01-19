@@ -485,6 +485,11 @@ class LeRobotDataset(torch.utils.data.Dataset):
 
         self.episode_data_index = get_episode_data_index(self.meta.episodes, self.episodes)
 
+        if self.episodes is not None:
+            self._episode_index_map = {ep: i for i, ep in enumerate(self.episodes)}
+        else:
+            self._episode_index_map = None
+
         # Check timestamps
         timestamps = torch.stack(self.hf_dataset["timestamp"]).numpy()
         episode_indices = torch.stack(self.hf_dataset["episode_index"]).numpy()
@@ -644,8 +649,9 @@ class LeRobotDataset(torch.utils.data.Dataset):
             return get_hf_features_from_features(self.features)
 
     def _get_query_indices(self, idx: int, ep_idx: int) -> tuple[dict[str, list[int | bool]]]:
-        ep_start = self.episode_data_index["from"][ep_idx]
-        ep_end = self.episode_data_index["to"][ep_idx]
+        mapped_ep_idx = self._episode_index_map[ep_idx] if self._episode_index_map else ep_idx
+        ep_start = self.episode_data_index["from"][mapped_ep_idx]
+        ep_end = self.episode_data_index["to"][mapped_ep_idx]
         query_indices = {
             key: [max(ep_start.item(), min(ep_end.item() - 1, idx + delta)) for delta in delta_idx]
             for key, delta_idx in self.delta_indices.items()
@@ -725,9 +731,12 @@ class LeRobotDataset(torch.utils.data.Dataset):
             for cam in image_keys:
                 item[cam] = self.image_transforms(item[cam])
 
-        # Add task as a string
         task_idx = item["task_index"].item()
         item["task"] = self.meta.tasks[task_idx]
+
+        for key in item:
+            if isinstance(item[key], torch.Tensor):
+                item[key] = item[key].clone()
 
         return item
 
