@@ -78,6 +78,7 @@ from lerobot.teleoperators import (  # noqa: F401
     gamepad,
     homunculus,
     koch_leader,
+    keyboard,
     make_teleoperator_from_config,
     so100_leader,
     so101_leader,
@@ -138,6 +139,9 @@ def teleoperate(cfg: TeleoperateConfig):
 
     teleop = make_teleoperator_from_config(cfg.teleop)
     robot = make_robot_from_config(cfg.robot)
+
+    if hasattr(teleop, "set_robot"):
+        teleop.set_robot(robot)
 
     teleop.connect()
     robot.connect()

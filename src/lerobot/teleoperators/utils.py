@@ -53,6 +53,14 @@ def make_teleoperator_from_config(config: TeleoperatorConfig) -> Teleoperator:
         from .keyboard.teleop_keyboard import KeyboardEndEffectorTeleop
 
         return KeyboardEndEffectorTeleop(config)
+    elif config.type == "keyboard_ee_so101":
+        from .keyboard.teleop_keyboard import KeyboardEndEffectorSO101Teleop
+
+        return KeyboardEndEffectorSO101Teleop(config)
+    elif config.type == "cv_webcam_ee_so101":
+        from .keyboard.teleop_keyboard import CVWebcamEndEffectorSO101Teleop
+
+        return CVWebcamEndEffectorSO101Teleop(config)
     elif config.type == "homunculus_glove":
         from .homunculus import HomunculusGlove
 

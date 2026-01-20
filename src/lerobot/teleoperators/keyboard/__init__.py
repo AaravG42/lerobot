@@ -14,12 +14,26 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from .configuration_keyboard import KeyboardEndEffectorTeleopConfig, KeyboardTeleopConfig
-from .teleop_keyboard import KeyboardEndEffectorTeleop, KeyboardTeleop
+from .configuration_keyboard import (
+    CVWebcamEndEffectorSO101TeleopConfig,
+    KeyboardEndEffectorSO101TeleopConfig,
+    KeyboardEndEffectorTeleopConfig,
+    KeyboardTeleopConfig,
+)
+from .teleop_keyboard import (
+    CVWebcamEndEffectorSO101Teleop,
+    KeyboardEndEffectorSO101Teleop,
+    KeyboardEndEffectorTeleop,
+    KeyboardTeleop,
+)
 
 __all__ = [
     "KeyboardTeleopConfig",
     "KeyboardTeleop",
     "KeyboardEndEffectorTeleopConfig",
     "KeyboardEndEffectorTeleop",
+    "KeyboardEndEffectorSO101TeleopConfig",
+    "KeyboardEndEffectorSO101Teleop",
+    "CVWebcamEndEffectorSO101TeleopConfig",
+    "CVWebcamEndEffectorSO101Teleop",
 ]

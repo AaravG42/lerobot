@@ -14,7 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from ..config import TeleoperatorConfig
 
@@ -30,3 +30,25 @@ class KeyboardTeleopConfig(TeleoperatorConfig):
 @dataclass
 class KeyboardEndEffectorTeleopConfig(KeyboardTeleopConfig):
     use_gripper: bool = True
+
+
+@TeleoperatorConfig.register_subclass("keyboard_ee_so101")
+@dataclass
+class KeyboardEndEffectorSO101TeleopConfig(KeyboardTeleopConfig):
+    urdf_path: str = "./so101_new_calib.urdf"
+    use_gripper: bool = True
+    target_frame_name: str = "gripper_frame_link"
+    end_effector_step_sizes: dict[str, float] = field(
+        default_factory=lambda: {"x": 0.02, "y": 0.02, "z": 0.02}
+    )
+    max_gripper_pos: float = 50
+
+
+@TeleoperatorConfig.register_subclass("cv_webcam_ee_so101")
+@dataclass
+class CVWebcamEndEffectorSO101TeleopConfig(KeyboardEndEffectorSO101TeleopConfig):
+    sensitivity: float = 0.8
+    smoothing_alpha: float = 0.7
+    webcam_index: int = 0
+    debug: bool = False
+    pinch_threshold: float = 0.04
